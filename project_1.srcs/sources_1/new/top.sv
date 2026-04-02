@@ -130,11 +130,19 @@ module top(
     always_ff @(posedge clk or posedge rst) begin
         if (rst) begin
             counter <= 24'b0;
-            led <= 1'b0;
+            //led <= 1'b0;
         end else begin
             counter <= counter + 1'b1;
             // Toggle LED using the most significant bit
-            led <= counter[24];
+            //led <= counter[24];
         end
     end
+
+    pwm #( .DATA_WIDTH(10) ) pwm_output (
+        .clk(clk),
+        .rst(rst),
+        .data(counter[24:15]),
+        .pwm_out(led)
+    );
+
 endmodule

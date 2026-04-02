@@ -34,6 +34,9 @@ module pwm #(
     );
     
     logic[DATA_WIDTH-1:0] counter;
+    logic pwm_out_reg;
+
+    assign pwm_out = pwm_out_reg;
 
     always_ff @(posedge clk or posedge rst) begin
         if (rst) begin
@@ -48,9 +51,9 @@ module pwm #(
     // use another FF to reduce slack
     always_ff @(posedge clk or posedge rst) begin
         if (rst) begin
-            pwm_out <= 0;
+            pwm_out_reg <= 0;
         end else begin
-            pwm_out <= (counter < data);
+            pwm_out_reg <= (counter < data);
         end
     end
     
