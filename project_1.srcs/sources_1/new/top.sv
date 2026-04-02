@@ -23,7 +23,8 @@
 module top(
     input CLK100MHZ,
     input ck_rst,
-    output led0_b
+    output led0_b,
+    output uart_rxd_out
     );
     
     logic led;
@@ -143,6 +144,14 @@ module top(
         .rst(rst),
         .data(counter[24:15]),
         .pwm_out(led)
+    );
+    
+    uart_tx tx (
+        .clk(clk),
+        .rst(rst),
+        .data(counter[20:(20-7)]),
+        .data_valid(1'b1),
+        .txd(uart_rxd_out)
     );
 
 endmodule
