@@ -30,7 +30,8 @@ module systolic_fir #(
     output in_ready,//TODO: use
     input in_valid,
     output [15:0] out_data,
-    input out_valid
+    output out_valid,
+    input out_ready
     );
 
 // TODO: handle complex multiplication
@@ -47,7 +48,7 @@ logic signed [DATA_WIDTH-1:0] h_taps [N_TAPS-1:0];
 initial begin
     foreach (h_taps[i]) begin
       // Assigns values like 1, 2, 3, 4...
-      h_taps[i] = i + 1; 
+      h_taps[i] = 1; 
     end
 end
 
@@ -76,7 +77,7 @@ always_ff @(posedge clk or negedge n_rst) begin
                 // delay value gets last,
                 // and reg values gets delay vals but shifted in.
                 data_reg_z1 <= data_reg;
-                data_reg <= {data_reg_z1[N_TAPS-2:0], in_data};
+                data_reg <= {data_reg[N_TAPS-2:0], in_data};
 
                 for (int i = 0; i < N_TAPS; i++) begin
                     multiply_out[i] <= h_taps[i] * data_reg_z1[i];

@@ -149,9 +149,17 @@ module top(
     uart_tx tx (
         .clk(clk),
         .rst(rst),
-        .data(counter[20:(20-7)]),
+        //.data(counter[20:(20-7)]),
+        .data(output_signal.re[7:0]),
         .data_valid(1'b1),
         .txd(uart_rxd_out)
+    );
+
+    systolic_fir #( .DATA_WIDTH(32) ) fir (
+        .clk(clk),
+        .n_rst(!rst),
+        .in_data(32'($signed({1'b0, s_axis_data_tlast}))),
+        .in_valid(1'b1)
     );
 
 endmodule
